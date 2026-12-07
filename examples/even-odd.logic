@@ -1,0 +1,7 @@
+# Even and odd numbers on a five-element domain.
+domain = {1, 2, 3, 4, 5}
+
+predicate Even = {2, 4}
+predicate Odd = {1, 3, 5}
+
+formula = forall x. Even(x) -> !Odd(x)

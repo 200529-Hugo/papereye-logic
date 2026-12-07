@@ -1,0 +1,81 @@
+cabal-version:      3.0
+name:               papereye-logic
+version:            0.1.0.0
+synopsis:           A self-built engine for propositional and finite-domain predicate logic
+description:
+  PaperEye Logic parses, evaluates, transforms and verifies logical
+  expressions from the command line. The parser, the logic engine and the
+  SAT solvers are implemented from scratch on top of @base@ and
+  @containers@ only.
+category:           Logic
+author:             PaperEye
+build-type:         Simple
+extra-doc-files:    README.md
+                    CHANGELOG.md
+tested-with:        GHC ==9.10.3
+
+common shared
+  default-language: GHC2021
+  default-extensions: DerivingStrategies
+  ghc-options:
+    -Wall -Wcompat -Widentities -Wincomplete-record-updates
+    -Wincomplete-uni-patterns -Wredundant-constraints
+  build-depends:    base >=4.18 && <5
+
+library
+  import:           shared
+  hs-source-dirs:   src
+  exposed-modules:
+    Logic.Parser.Core
+    Logic.Lexer
+    Logic.Prop.Syntax
+    Logic.Prop.Parser
+    Logic.Prop.Pretty
+    Logic.Prop.Eval
+    Logic.Prop.TruthTable
+    Logic.Prop.Semantics
+    Logic.Prop.Simplify
+    Logic.Prop.NormalForm
+    Logic.Prop.Tseitin
+    Logic.SAT.CNF
+    Logic.SAT.BruteForce
+    Logic.SAT.DPLL
+    Logic.SAT.Dimacs
+    Logic.SAT.Generate
+    Logic.Pred.Syntax
+    Logic.Pred.Parser
+    Logic.Pred.Pretty
+    Logic.Pred.Model
+    Logic.Pred.Eval
+    Logic.Random
+    Logic.Bench
+    Logic.CLI
+  build-depends:    containers >=0.6 && <0.9
+
+executable papereye-logic
+  import:           shared
+  hs-source-dirs:   app
+  main-is:          Main.hs
+  build-depends:    papereye-logic
+  ghc-options:      -O2 -rtsopts
+
+test-suite spec
+  import:           shared
+  type:             exitcode-stdio-1.0
+  hs-source-dirs:   test
+  main-is:          Spec.hs
+  other-modules:
+    Generators
+    LexerParserSpec
+    PropSpec
+    SimplifySpec
+    NormalFormSpec
+    SATSpec
+    PredSpec
+    CLISpec
+  build-depends:
+    papereye-logic,
+    containers,
+    hspec >=2.10 && <3,
+    QuickCheck >=2.14 && <3
+  ghc-options:      -threaded -rtsopts

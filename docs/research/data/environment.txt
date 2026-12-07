@@ -1,0 +1,4 @@
+date: 2026-12-07T17:30Z
+machine: Darwin arm64 Apple M2
+ghc: 9.10.3
+build: cabal default (library -O1, executable -O2)

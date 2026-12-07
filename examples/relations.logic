@@ -1,0 +1,22 @@
+# Binary relations, defined predicates and arithmetic on a finite domain.
+domain = {0..6}
+
+# Extensional: the successor relation, listed as pairs.
+predicate Succ = {(0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 6)}
+
+# Defined by formulas over integer arithmetic.
+predicate Even(x) = exists k. 2 * k = x
+predicate Divides(d, n) = exists k. d * k = n
+predicate Prime(p) = p > 1 & forall d. Divides(d, p) -> d = 1 | d = p
+
+# Every element except the last has a successor (true).
+formula = forall x. x < 6 -> exists y. Succ(x, y)
+
+# Successors alternate parity (true).
+formula = forall x y. Succ(x, y) -> (Even(x) <-> !Even(y))
+
+# Every element greater than 1 is prime (false: 4 and 6 are not).
+formula = forall x. x > 1 -> Prime(x)
+
+# There is an even prime (true: 2).
+formula = exists p. Even(p) & Prime(p)
